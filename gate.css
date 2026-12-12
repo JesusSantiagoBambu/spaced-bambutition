@@ -1,0 +1,217 @@
+/* Spaced Bambutition · estilos de la recepcion publica (pantalla de acceso). */
+
+:root {
+  --boot-ink: #172126;
+  --boot-muted: #56636c;
+  --boot-bg: #e4f2f4;
+  --boot-brand: #067d8e;
+  --boot-gold: #f4bf4f;
+  --boot-gold-soft: #fff4d6;
+  --boot-alert: #a3301c;
+  --boot-alert-soft: #ffece7;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--boot-ink);
+  background:
+    linear-gradient(90deg, rgba(9, 165, 188, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(9, 165, 188, 0.07) 1px, transparent 1px),
+    var(--boot-bg);
+  background-size: 20px 20px, 20px 20px, auto;
+  font-family: Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.boot {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem max(16px, env(safe-area-inset-right, 0px)) 1.5rem max(16px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+}
+
+.boot-card {
+  display: grid;
+  width: min(440px, 100%);
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--boot-ink);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--boot-ink);
+  box-sizing: border-box;
+}
+
+.boot-brand {
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.boot-logo {
+  margin: 0;
+  font-family: "Pixelify Sans", Poppins, ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 var(--boot-gold);
+}
+
+.boot-brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.boot-step {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.boot-copy,
+.boot-small,
+.boot-notice,
+.boot-error {
+  margin: 0;
+}
+
+.boot-small {
+  color: var(--boot-muted);
+  font-size: 0.8rem;
+}
+
+.boot-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.boot input {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border: 2px solid var(--boot-ink);
+  border-radius: 10px;
+  color: var(--boot-ink);
+  background: #fff;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.boot-code {
+  font-size: 1.6rem !important;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.boot-primary {
+  min-height: 2.65rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--boot-ink);
+  border-radius: 10px;
+  color: #fff;
+  background: var(--boot-brand);
+  box-shadow: 0 3px 0 var(--boot-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boot-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boot-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--boot-ink);
+}
+
+.boot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.boot-link {
+  justify-self: center;
+  padding: 0.2rem 0;
+  border: 0;
+  color: var(--boot-brand);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.boot-wait {
+  margin: 0;
+  font-size: 2.4rem;
+  text-align: center;
+}
+
+.boot-notice,
+.boot-error {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: var(--boot-gold-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.boot-notice.is-alert {
+  color: var(--boot-alert);
+  background: var(--boot-alert-soft);
+}
+
+:focus-visible {
+  outline: 3px solid #09a5bc;
+  outline-offset: 2px;
+}
+
+.update-bar {
+  position: fixed;
+  z-index: 70;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--boot-ink);
+  border-radius: 14px;
+  background: var(--boot-gold);
+  box-shadow: 0 4px 0 var(--boot-ink);
+  font-weight: 700;
+}
+
+.update-bar button {
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--boot-ink);
+  border-radius: 10px;
+  color: #fff;
+  background: var(--boot-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

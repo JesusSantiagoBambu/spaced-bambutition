@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-mode="app">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09A5BC" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Spaced Bambutition" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="robots" content="noindex" />
+    <title>Spaced Bambutition</title>
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="gate.css?v=1" />
+  </head>
+  <body>
+    <div id="appRoot"></div>
+
+    <section class="boot" id="boot" aria-labelledby="bootTitle">
+      <div class="boot-card">
+        <div class="boot-brand">
+          <p class="boot-logo">Spaced Bambutition</p>
+          <h1 id="bootTitle">Abriendo la app…</h1>
+        </div>
+        <p class="boot-notice" id="bootNotice" role="status" hidden></p>
+
+        <div id="loadingStep" class="boot-step">
+          <p class="boot-wait" aria-hidden="true">⏳</p>
+        </div>
+
+        <form id="bootEmailForm">
+          <div id="emailStep" class="boot-step" hidden>
+            <p class="boot-copy">Para usar la app tienes que entrar con tu correo. Te llega un código y listo, sin contraseñas. Si ya usabas la app en este dispositivo, tus temas y repasos se guardan en tu cuenta.</p>
+            <label class="boot-label" for="bootEmail">Correo electrónico</label>
+            <input id="bootEmail" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com" />
+            <p class="boot-small">Ojo: con tu cuenta podré ver tu progreso (temas, notas, comentarios y repasos), así que sabré si vas al día… y podré tirarte de las orejas si hace falta 😉</p>
+            <button class="boot-primary" type="submit" id="bootEmailBtn">Enviarme el código</button>
+          </div>
+        </form>
+
+        <form id="bootCodeForm">
+          <div id="codeStep" class="boot-step" hidden>
+            <p class="boot-copy">Hemos enviado un código a <strong id="bootEmailEcho"></strong>. Puede tardar un minuto; mira también en spam.</p>
+            <label class="boot-label" for="bootCode">Código</label>
+            <input id="bootCode" class="boot-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456" />
+            <button class="boot-primary" type="submit" id="bootCodeBtn">Entrar</button>
+            <div class="boot-links">
+              <button class="boot-link" type="button" id="bootResendBtn">Reenviar código</button>
+              <button class="boot-link" type="button" id="bootChangeEmailBtn">Cambiar correo</button>
+            </div>
+          </div>
+        </form>
+
+        <form id="bootNameForm">
+          <div id="nameStep" class="boot-step" hidden>
+            <p class="boot-copy">¡Ya estás dentro! ¿Cómo te llamas? Así sabré quién eres cuando revise tu progreso.</p>
+            <label class="boot-label" for="bootName">Tu nombre y apellido</label>
+            <input id="bootName" autocomplete="name" maxlength="60" required minlength="2" placeholder="Nombre y apellido" />
+            <button class="boot-primary" type="submit" id="bootNameBtn">Empezar</button>
+          </div>
+        </form>
+
+        <div id="pendingStep" class="boot-step" hidden>
+          <p class="boot-wait" aria-hidden="true">⏳</p>
+          <p class="boot-copy">Ya tengo tu solicitud. En cuanto te acepte podrás usar la app: esta pantalla se abrirá sola. Si tarda mucho, escríbeme.</p>
+          <button class="boot-primary" type="button" id="bootPendingCheckBtn">Comprobar de nuevo</button>
+          <button class="boot-link" type="button" data-boot-signout>Entrar con otro correo</button>
+        </div>
+
+        <div id="offlineStep" class="boot-step" hidden>
+          <p class="boot-copy">Necesitas conexión a internet para abrir la app esta vez. Después funcionará también sin conexión.</p>
+          <button class="boot-primary" type="button" data-boot-retry>Reintentar</button>
+        </div>
+
+        <div id="errorStep" class="boot-step" hidden>
+          <button class="boot-primary" type="button" data-boot-retry>Reintentar</button>
+          <button class="boot-link" type="button" data-boot-signout>Entrar con otro correo</button>
+        </div>
+
+        <p class="boot-error" id="bootError" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <div class="update-bar" id="updateBar" role="status" hidden>
+      <span>Hay una versión nueva de la app.</span>
+      <button type="button" id="updateBtn">Actualizar</button>
+    </div>
+
+    <script src="cloud.js?v=1"></script>
+    <script src="loader.js?v=1"></script>
+  </body>
+</html>

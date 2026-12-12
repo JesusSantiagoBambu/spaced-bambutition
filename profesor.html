@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" data-mode="panel">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09A5BC" />
+    <meta name="robots" content="noindex" />
+    <title>Panel del profesor · Spaced Bambutition</title>
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="gate.css?v=1" />
+  </head>
+  <body>
+    <div id="appRoot"></div>
+
+    <section class="boot" id="boot" aria-labelledby="bootTitle">
+      <div class="boot-card">
+        <div class="boot-brand">
+          <p class="boot-logo">Spaced Bambutition</p>
+          <h1 id="bootTitle">Abriendo la app…</h1>
+        </div>
+        <p class="boot-notice" id="bootNotice" role="status" hidden></p>
+
+        <div id="loadingStep" class="boot-step">
+          <p class="boot-wait" aria-hidden="true">⏳</p>
+        </div>
+
+        <form id="bootEmailForm">
+          <div id="emailStep" class="boot-step" hidden>
+            <p class="boot-copy">Te enviaremos un código de acceso. Solo la cuenta del profesor puede abrir el panel.</p>
+            <label class="boot-label" for="bootEmail">Correo electrónico</label>
+            <input id="bootEmail" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com" />
+            <button class="boot-primary" type="submit" id="bootEmailBtn">Enviarme el código</button>
+          </div>
+        </form>
+
+        <form id="bootCodeForm">
+          <div id="codeStep" class="boot-step" hidden>
+            <p class="boot-copy">Hemos enviado un código a <strong id="bootEmailEcho"></strong>. Puede tardar un minuto; mira también en spam.</p>
+            <label class="boot-label" for="bootCode">Código</label>
+            <input id="bootCode" class="boot-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456" />
+            <button class="boot-primary" type="submit" id="bootCodeBtn">Entrar</button>
+            <div class="boot-links">
+              <button class="boot-link" type="button" id="bootResendBtn">Reenviar código</button>
+              <button class="boot-link" type="button" id="bootChangeEmailBtn">Cambiar correo</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="notTeacherStep" class="boot-step" hidden>
+          <p class="boot-copy">Has entrado como <strong id="notTeacherEmail"></strong>, pero esta cuenta no está marcada como profesor.</p>
+          <button class="boot-primary" type="button" data-boot-signout>Entrar con otra cuenta</button>
+        </div>
+
+        <div id="offlineStep" class="boot-step" hidden>
+          <p class="boot-copy">Necesitas conexión a internet para abrir el panel.</p>
+          <button class="boot-primary" type="button" data-boot-retry>Reintentar</button>
+        </div>
+
+        <div id="errorStep" class="boot-step" hidden>
+          <button class="boot-primary" type="button" data-boot-retry>Reintentar</button>
+          <button class="boot-link" type="button" data-boot-signout>Entrar con otro correo</button>
+        </div>
+
+        <p class="boot-error" id="bootError" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <div class="update-bar" id="updateBar" role="status" hidden>
+      <span>Hay una versión nueva del panel.</span>
+      <button type="button" id="updateBtn">Actualizar</button>
+    </div>
+
+    <script src="cloud.js?v=1"></script>
+    <script src="loader.js?v=1"></script>
+  </body>
+</html>
