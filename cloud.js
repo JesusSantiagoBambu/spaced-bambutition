@@ -1,4 +1,4 @@
-// Spaced Bambutition: cuenta obligatoria y copia en la nube (Supabase) sin librerias externas.
+// Brota: cuenta obligatoria y copia en la nube (Supabase) sin librerias externas.
 // Lo usan la recepcion publica (loader.js) y la app/panel una vez descargados.
 (function () {
   const config = {

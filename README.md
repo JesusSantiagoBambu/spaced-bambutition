@@ -1,3 +1,3 @@
-# Spaced Bambutition
+# Brota
 
-Pantalla de acceso de la app Spaced Bambutition. La app solo está disponible para alumnos aceptados.
+Pantalla de acceso de la app Brota. La app solo está disponible para alumnos aceptados.

@@ -1,12 +1,12 @@
 // Solo se guarda en cache la recepcion publica. La app se guarda aparte (tras comprobar el acceso).
-const cacheName = "spaced-bambutition-shell-v1";
+const cacheName = "spaced-bambutition-shell-v2";
 const appShell = [
   "./",
   "./index.html",
   "./profesor.html",
-  "./gate.css?v=1",
-  "./cloud.js?v=1",
-  "./loader.js?v=1",
+  "./gate.css?v=2",
+  "./cloud.js?v=2",
+  "./loader.js?v=2",
   "./app.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",

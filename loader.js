@@ -1,4 +1,4 @@
-// Spaced Bambutition · recepcion publica.
+// Brota · recepcion publica.
 // Esta pagina solo contiene la pantalla de acceso. La app (o el panel del profesor) esta guardada
 // en un almacen privado de Supabase y solo se descarga para cuentas aceptadas (o para el profesor).
 // Una vez descargada se guarda en el dispositivo para abrir rapido y funcionar sin conexion.

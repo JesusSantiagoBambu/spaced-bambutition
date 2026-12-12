@@ -1,15 +1,18 @@
 {
   "id": "./",
-  "name": "Spaced Bambutition",
-  "short_name": "Bambutition",
-  "description": "Repasos adaptativos, tareas diarias y recompensas para estudiantes y opositores.",
+  "name": "Brota",
+  "short_name": "Brota",
+  "description": "Repasos con la curva del olvido, tareas diarias e impepinables para opositores y estudiantes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#09A5BC",
   "background_color": "#fbfaf6",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
