@@ -1,5 +1,5 @@
 // Solo se guarda en cache la recepcion publica. La app se guarda aparte (tras comprobar el acceso).
-const cacheName = "spaced-bambutition-shell-v2";
+const cacheName = "spaced-bambutition-shell-v3";
 const appShell = [
   "./",
   "./index.html",
@@ -8,9 +8,10 @@ const appShell = [
   "./cloud.js?v=2",
   "./loader.js?v=2",
   "./app.webmanifest",
-  "./icons/icon.svg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
+  "./icons/brota.svg",
+  "./icons/brota-180.png",
+  "./icons/brota-192.png",
+  "./icons/brota-512.png",
 ];
 
 self.addEventListener("install", (event) => {
